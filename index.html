@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q3 Seatwork 2</title>
+
+    <style>
+        body{
+            background-color: whitesmoke ;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+        }
+
+        .header{
+            background: #fffa80  ;
+            color: #da291c;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1{
+            margin:0;
+        }
+
+        .box{
+            background: whitesmoke;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 40px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .food-img{
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        button{
+            margin-top: 10px;
+        }
+
+        .footer{
+            background: #fffa80;
+            padding: 20px;
+            margin-top: 40px;
+            text-align: center;
+        
+        }
+
+        .row{
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .food-card{
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 200px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Mcdonald's Food Finder</h1>
+        <p>McDonald's Meal based on your budget.</p>
+    </div>
+
+    <div class="container"></div>
+
+    <div class="box">
+        <p>Enter your budget and we will suggest a meal from the menu that you can buy!</p>
+        <input type="number" id="budget" class="form-control" placeholder="Enter your budget (Numerical)">
+
+        <button class="btn btn-danger" onclick="suggestmeal()">Find Meal</button>
+        <h3 id="result" class="mt-3"></h3>
+
+    </div>
+
+    <div class="row text-center mt-5">
+        <div class="col-md-4">
+        <div class="food-card">
+            <h4>Burgers</h4>
+            <img src="burgers.jpg" class="food-img">
+        </div>
+        </div>
+
+        <div class="col-md-4">
+        <div class="food-card">
+            <h4>Chicken Meal</h4>
+            <img src="chickenmeal.jpg" class="food-img">
+        </div>
+        </div>
+
+        <div class="col-md-4">
+        <div class="food-card">
+            <h4>Chicken + Spaghetti Meal</h4>
+            <img src="Chick-spag.jpg" class="food-img">
+        </div>
+        </div>
+
+        <div class="col-md-4">
+        <div class="food-card">
+            <h4>Fries</h4>
+            <img src="Fries.jpg" class="food-img">
+        </div>
+        </div>
+
+        <div class="col-md-4">
+        <div class="food-card">
+            <h4>Oreo Mcflurry</h4>
+            <img src="mcflurry.jpg" class="food-img">
+        </div>
+        </div>
+    </div>
+
+    <br><br>
+
+<p>
+    Learn more about Mcdonald's here:
+    <a href="https://www.mcdonalds.com.ph/" target="_blank">
+        Visit the Mcdonald's official website
+    </a>
+</p>
+
+<hr>
+
+<h2 class="text-center">Store Locations</h2>
+<p class="text-center">You can find Mcdonald's in many malls across the Philippines.</p>
+
+<div class="row text-center mt4">
+    <div class="col-md-4">
+        <h4>SM City Telebastagan</h4>
+        <p>San Fernando, Pampanga</p>
+    </div>
+
+    <div class="col-md-4">
+        <h4>SM City Clark</h4>
+        <p>Angeles, Pampanga </p>
+    </div>
+
+    <div class="col-md-4">
+        <h4>SM City Pampanga</h4>
+        <p>San Fernando, Pampanga</p>
+    </div>
+</div>
+
+<div class="footer">
+    <p>Visit the Official Mcdonald's Website for more branches</p>
+    <a href="http://mcdonalds.com.ph/" target="_blank">Mcdonald's Website</a>
+</div>
+
+<script>
+    
+    function suggestmeal(){
+        let budget = document.getElementById("budget").value;
+        let message = " ";
+        if (budget >= 210){
+            message = "You can purchase a Chicken + Spaghetti Meal";
+        }
+
+        else if(budget >= 180){
+            message = "You can purchase a Chicken Meal";
+        }
+
+        else if (budget >= 100){
+            message = "You can purchase a Burger Meal";
+        }
+
+        else if (budget >= 80){
+            message = "You can purchase Fries";
+        }
+
+        else if (budget >= 50){
+            message = "You can purchase a Mcflurry";
+        }
+
+        else{
+            message = "Budget too low for a Mcdonald's Meal.";
+        }
+
+        document.getElementById("result").innerHTML = message;
+
+    }
+</script>
+
+    
+</body>
+</html>
